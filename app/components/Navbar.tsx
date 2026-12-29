@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Especialidades", href: "#especialidades" },
   { label: "Proceso", href: "#proceso" },
   { label: "Agenda", href: "#agenda" },
+  { label: "Tienda", href: "#tienda" },
   { label: "Trayectoria", href: "#trayectoria" },
   { label: "Premios", href: "#premios" },
   { label: "Congresos", href: "#congresos" },
@@ -67,7 +68,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-4 lg:gap-5">
+          <ul className="hidden min-[1140px]:flex items-center gap-5">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
@@ -95,7 +96,7 @@ export default function Navbar() {
 
           {/* Right side: split pill — CTA (3/4) + theme toggle (1/4) */}
           <div
-            className="hidden md:flex items-stretch rounded-full overflow-hidden shrink-0"
+            className="hidden min-[1140px]:flex items-stretch rounded-full overflow-hidden shrink-0"
             style={{
               background: "var(--cta-bg)",
               boxShadow: "0 14px 26px -14px rgba(71,97,124,0.8)",
@@ -116,7 +117,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile: theme toggle + hamburger */}
-          <div className="flex md:hidden items-center gap-3">
+          <div className="flex min-[1140px]:hidden items-center gap-3">
             <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -154,7 +155,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[var(--mobile-bg)] backdrop-blur-2xl overflow-y-auto md:hidden"
+            className="fixed inset-0 z-40 bg-[var(--mobile-bg)] backdrop-blur-2xl overflow-y-auto min-[1140px]:hidden"
           >
             <div className="min-h-full flex flex-col items-center justify-center gap-8 px-6 pt-24 pb-12">
             {navLinks.map((link, i) => (

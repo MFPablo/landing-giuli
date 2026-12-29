@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { eventos, formatFecha, type EstadoEvento } from "../../lib/eventos";
+import {
+  eventosPasados,
+  eventosProximos,
+  formatFecha,
+  type EstadoEvento,
+  type EventoConEstado,
+} from "../../lib/eventos";
+
+// Re-evalúa cada 10 min para mover eventos de Próximos a Pasados sin redeploy
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "Eventos — Lic. Giuliana Covello",
@@ -35,10 +44,8 @@ const estadoBadge: Record<EstadoEvento, { label: string; className: string }> =
   };
 
 export default function EventosPage() {
-  const proximos = eventos.filter(
-    (e) => e.estado === "proximo" || e.estado === "activo"
-  );
-  const pasados = eventos.filter((e) => e.estado === "pasado");
+  const proximos = eventosProximos();
+  const pasados = eventosPasados();
 
   return (
     <div
@@ -80,6 +87,7 @@ export default function EventosPage() {
 
         {/* Sección Próximos */}
         <Section
+          id="proximos"
           titulo="Próximos"
           count={proximos.length}
           empty="No hay eventos próximos por el momento."
@@ -94,6 +102,7 @@ export default function EventosPage() {
 
         {/* Sección Pasados */}
         <Section
+          id="pasados"
           titulo="Pasados"
           count={pasados.length}
           empty="Aún no hay eventos pasados."
@@ -108,18 +117,20 @@ export default function EventosPage() {
 }
 
 function Section({
+  id,
   titulo,
   count,
   empty,
   children,
 }: {
+  id: string;
   titulo: string;
   count: number;
   empty: string;
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div id={id} className="scroll-mt-10">
       <div className="flex items-baseline gap-3 mb-6">
         <h2 className="text-xl font-semibold text-[var(--foreground)] font-[var(--font-display)]">
           {titulo}
@@ -148,7 +159,7 @@ function EventCard({
   evento,
   dimmed,
 }: {
-  evento: { slug: string; titulo: string; descripcion: string; fecha: string; hora?: string; imagen: string; estado: EstadoEvento };
+  evento: EventoConEstado;
   dimmed: boolean;
 }) {
   const badge = estadoBadge[evento.estado];
@@ -166,7 +177,7 @@ function EventCard({
           src={evento.imagen}
           alt={`Flyer: ${evento.titulo}`}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
         {/* Badge sobre imagen */}

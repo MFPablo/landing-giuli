@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit, Fraunces } from "next/font/google";
+import { Chango, Inter, Outfit, Fraunces } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import SmoothScrollProvider from "./components/SmoothScrollProvider";
@@ -16,6 +16,15 @@ const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
+});
+
+// Solo para las letras de "Giuliteca" en la sección Tienda.
+const chango = Chango({
+  variable: "--font-chango",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  preload: false,
 });
 
 // Display serif for headings (Puerto sereno). Soft optical sizing for a warm,
@@ -104,7 +113,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${inter.variable} ${outfit.variable} ${fraunces.variable}`}>
+    <html lang="es" className={`${inter.variable} ${outfit.variable} ${fraunces.variable} ${chango.variable}`}>
       <body>
         <A11yProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>

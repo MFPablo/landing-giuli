@@ -337,6 +337,154 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--primary-light);
 }
 
+/* ─── Tienda: estante de la Giuliteca (ilustración en EstanteGiuliteca.tsx) ─── */
+.estante {
+  --estante-claro: #f7c654;
+  --estante-oscuro: #eeb13f;
+  background:
+    url("/tienda/grano.png"),
+    radial-gradient(ellipse at 45% 40%, var(--estante-claro) 30%, var(--estante-oscuro) 100%);
+  color: #1c2c47;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+[data-theme="dark"] .estante {
+  --estante-claro: #eab648;
+  --estante-oscuro: #d99c30;
+}
+
+.estante-titulo {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+  color: #1c2c47;
+}
+
+.estante-boton {
+  color: #fff;
+  background: linear-gradient(#23385a, #1a2943);
+  box-shadow: inset 0 0 0 1px #43587c, 0 3px 0 #101b30, 0 12px 20px -8px rgba(74, 42, 0, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.estante-boton:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px #5a719a, 0 5px 0 #101b30, 0 18px 24px -8px rgba(74, 42, 0, 0.55);
+}
+
+.estante-boton:active {
+  transform: translateY(2px);
+}
+
+.estante-boton:focus-visible {
+  outline: 3px solid #1c2c47;
+  outline-offset: 5px;
+}
+
+.estante-manija {
+  transition: transform 0.25s ease;
+}
+
+.estante-boton:hover .estante-manija {
+  transform: translateY(-2px);
+}
+
+/* Tabla de madera: cara de arriba, canto y sombra */
+.estante-tabla {
+  height: 80px;
+  background:
+    url("/tienda/grano.png"),
+    repeating-linear-gradient(91deg, transparent 0 140px, rgba(60, 25, 5, 0.1) 180px, transparent 260px),
+    linear-gradient(#a8663a 0 26px, #c98a58 26px 29px, #8d5230 29px 48px, #4b2610 48px 51px, #69391f 51px);
+}
+
+/* Las piezas apoyan sobre la cara de arriba de la tabla */
+.estante-apoya {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -24px;
+}
+
+.estante-libro {
+  transition: translate 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.estante-libro:hover {
+  translate: 0 -16px;
+}
+
+.estante[data-llego="false"] .estante-libro {
+  opacity: 0;
+}
+
+.estante[data-llego="true"] .estante-libro {
+  animation: estante-cae 0.65s cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
+  animation-delay: calc(var(--orden) * 70ms);
+}
+
+@keyframes estante-cae {
+  from { opacity: 0; transform: translateY(-70px); }
+  45% { opacity: 1; }
+}
+
+.estante-planta {
+  transform-origin: 912px 582px;
+  animation: estante-mece 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes estante-mece {
+  from { transform: rotate(-1.8deg); }
+  to { transform: rotate(1.8deg); }
+}
+
+.estante-vapor {
+  animation: estante-vapor 3.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--orden, 0) * -0.8s);
+}
+
+@keyframes estante-vapor {
+  from { transform: translateY(5px); }
+  to { transform: translateY(-8px); }
+}
+
+.estante-avion {
+  animation: estante-avion 6s ease-in-out infinite alternate;
+}
+
+@keyframes estante-avion {
+  from { transform: translate(-10px, 8px); }
+  to { transform: translate(8px, -10px); }
+}
+
+.estante-flota {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: estante-flota 5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--orden) * -1.7s);
+}
+
+@keyframes estante-flota {
+  from { transform: translateY(-9px) rotate(-14deg); }
+  to { transform: translateY(11px) rotate(16deg); }
+}
+
+.estante-brillo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: estante-brillo 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--orden) * -0.7s);
+}
+
+@keyframes estante-brillo {
+  from { transform: scale(0.55); opacity: 0.55; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+
+.estante[data-visible="false"] * {
+  animation-play-state: paused;
+}
+
 /* ─── Marquee ─── */
 @keyframes marquee {
   0% { transform: translateX(0); }

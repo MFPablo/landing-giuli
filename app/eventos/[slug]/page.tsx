@@ -3,11 +3,15 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   eventos,
+  estadoEvento,
   getEventoBySlug,
   formatFecha,
   type EstadoEvento,
 } from "../../../lib/eventos";
 import EventoLightbox from "../../components/EventoLightbox";
+
+// Re-evalúa cada 10 min para pasar a "Evento pasado" sin redeploy
+export const revalidate = 600;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -74,7 +78,8 @@ export default async function EventoPage({ params }: Props) {
   const evento = getEventoBySlug(slug);
   if (!evento) notFound();
 
-  const badge = estadoBadge[evento.estado];
+  const estado = estadoEvento(evento);
+  const badge = estadoBadge[estado];
 
   return (
     <div
@@ -171,7 +176,7 @@ export default async function EventoPage({ params }: Props) {
         </div>
 
         {/* CTA */}
-        {evento.estado !== "pasado" && (
+        {estado !== "pasado" && (
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="/#contacto" className="btn-glow">
               <svg

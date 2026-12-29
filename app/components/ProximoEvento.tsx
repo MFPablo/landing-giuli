@@ -3,17 +3,17 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
-import { eventos, formatFecha, fechaCorta, type Evento } from "../../lib/eventos";
+import { formatFecha, fechaCorta, type EventoConEstado } from "../../lib/eventos";
 import EventoLightbox from "./EventoLightbox";
-import { IconClock, IconArrow, IconWhatsapp } from "./Icons";
+import { IconCalendar, IconClock, IconArrow, IconWhatsapp } from "./Icons";
 
-export default function ProximoEvento() {
+export default function ProximoEvento({
+  proximos,
+}: {
+  proximos: EventoConEstado[];
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const headerInView = useInView(sectionRef, { once: true, margin: "-100px" });
-
-  const proximos = eventos
-    .filter((e) => e.estado === "proximo" || e.estado === "activo")
-    .slice(0, 3);
 
   return (
     <section
@@ -43,21 +43,40 @@ export default function ProximoEvento() {
 
         {/* Cards */}
         {proximos.length === 0 ? (
-          <motion.p
+          <motion.div
             initial={{ opacity: 0 }}
             animate={headerInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-center text-[var(--muted)] text-sm py-10"
+            className="mx-auto flex max-w-2xl flex-col items-center rounded-2xl border border-dashed border-[var(--card-hover-border)] px-6 py-12 text-center"
           >
-            No hay eventos próximos por el momento.
-          </motion.p>
+            <IconCalendar className="h-9 w-9 text-[var(--primary-dark)]" />
+            <p className="mt-5 font-[family-name:var(--font-fraunces)] text-2xl text-[var(--foreground)]">
+              Sin próximos eventos por ahora
+            </p>
+            <p className="mt-3 max-w-md text-[var(--muted)]">
+              Mirá nuestro calendario o repasá los encuentros que ya hicimos.
+            </p>
+            <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+              <Link href="/eventos" className="btn-glow">
+                Ver calendario
+              </Link>
+              <Link
+                href="/eventos#pasados"
+                className="text-sm font-medium text-[var(--foreground)] underline decoration-[var(--primary)] underline-offset-4 transition-colors duration-300 hover:text-[var(--primary)]"
+              >
+                Ver eventos pasados
+              </Link>
+            </div>
+          </motion.div>
         ) : (
           <div className={`grid gap-6 ${
             proximos.length === 1
               ? "grid-cols-1 max-w-xs mx-auto"
               : proximos.length === 2
               ? "grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto"
-              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto"
+              : proximos.length === 3
+              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
           }`}>
             {proximos.map((evento, i) => (
               <EventCard key={evento.slug} evento={evento} index={i} isInView={headerInView} />
@@ -65,7 +84,8 @@ export default function ProximoEvento() {
           </div>
         )}
 
-        {/* CTA */}
+        {/* CTA — el estado vacío ya trae sus propios links */}
+        {proximos.length > 0 && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={headerInView ? { opacity: 1, y: 0 } : {}}
@@ -88,6 +108,7 @@ export default function ProximoEvento() {
             </svg>
           </Link>
         </motion.div>
+        )}
 
       </div>
     </section>
@@ -99,7 +120,7 @@ function EventCard({
   index,
   isInView,
 }: {
-  evento: Evento;
+  evento: EventoConEstado;
   index: number;
   isInView: boolean;
 }) {

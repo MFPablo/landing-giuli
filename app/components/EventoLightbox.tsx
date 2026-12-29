@@ -52,14 +52,15 @@ function LightboxOverlay({
         exit={{ opacity: 0, scale: 0.85, y: 20 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative h-[90vh] rounded-2xl overflow-hidden shadow-2xl"
-        style={{ aspectRatio: "4/5" }}
+        className="rounded-2xl overflow-hidden shadow-2xl"
       >
         <Image
           src={src}
           alt={alt}
-          fill
-          className="object-cover"
+          width={1132}
+          height={1600}
+          // Proporción real del flyer: completo, sin recortar
+          className="h-auto w-auto max-h-[88vh] max-w-full"
           sizes="(max-width: 640px) 90vw, 56rem"
           priority
         />
@@ -108,7 +109,7 @@ export default function EventoLightbox({ src, alt, compact }: EventoLightboxProp
             src={src}
             alt={alt}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         </button>
@@ -134,7 +135,7 @@ export default function EventoLightbox({ src, alt, compact }: EventoLightboxProp
             src={src}
             alt={alt}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             sizes="(max-width: 640px) 90vw, 384px"
           />
         </div>
